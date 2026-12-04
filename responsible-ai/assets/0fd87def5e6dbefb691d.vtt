@@ -1,0 +1,293 @@
+WEBVTT
+
+1
+00:00:00.078 --> 00:00:01.392
+Imagine a lab meeting.
+
+2
+00:00:02.258 --> 00:00:06.533
+A plot looks ready for the next manuscript draft, and everyone wants to move on.
+
+3
+00:00:07.758 --> 00:00:11.032
+Then someone asks where the peaks on the two curves came from.
+
+4
+00:00:11.698 --> 00:00:14.913
+Let's follow that question through a fictional NewFoS project.
+
+5
+00:00:15.497 --> 00:00:19.213
+We'll see how Dr. Wild Cat checks one piece of AI-assisted work,
+
+6
+00:00:19.658 --> 00:00:22.053
+then decides what the lab can stand behind.
+
+7
+00:00:22.857 --> 00:00:25.451
+Dr. Wild Cat wants to know whether a change
+
+8
+00:00:25.451 --> 00:00:28.392
+to an acoustic resonator shifts its peak frequency.
+
+9
+00:00:28.977 --> 00:00:33.011
+The lab has a simulation, a bench measurement, and a reference script.
+
+10
+00:00:33.976 --> 00:00:35.751
+They start with a narrow request:
+
+11
+00:00:36.916 --> 00:00:39.972
+draft code that puts two curves on the same axes.
+
+12
+00:00:40.657 --> 00:00:42.972
+They can try it first with invented numbers.
+
+13
+00:00:44.017 --> 00:00:47.892
+The useful output at this point is a draft the team knows how to check.
+
+14
+00:00:48.602 --> 00:00:52.618
+Before they run the draft, Dr. Wild Cat gives the check a clear target.
+
+15
+00:00:53.463 --> 00:00:55.058
+The curves need a common unit.
+
+16
+00:00:55.623 --> 00:00:59.057
+Each curve needs a label that traces back to its source table.
+
+17
+00:01:00.342 --> 00:01:02.317
+And one known peak needs to come out
+
+18
+00:01:02.317 --> 00:01:04.378
+the same way it does in the reference script.
+
+19
+00:01:04.903 --> 00:01:07.898
+Now the team has a way to catch a plausible-looking result
+
+20
+00:01:08.018 --> 00:01:09.533
+that answers the wrong question.
+
+21
+00:01:10.311 --> 00:01:11.485
+Here is the unit check.
+
+22
+00:01:12.191 --> 00:01:14.206
+A peak at one thousand hertz belongs
+
+23
+00:01:14.206 --> 00:01:16.266
+at one kilohertz on the shared axis.
+
+24
+00:01:16.911 --> 00:01:20.525
+If the code changes the label and leaves the number at one thousand,
+
+25
+00:01:20.910 --> 00:01:23.625
+the supposed peak is now a thousand kilohertz.
+
+26
+00:01:24.730 --> 00:01:26.906
+That puts it far beyond the plot we want.
+
+27
+00:01:27.470 --> 00:01:30.426
+Trace one value from the source table through the conversion
+
+28
+00:01:30.611 --> 00:01:32.986
+and compare the plotted position with the reference.
+
+29
+00:01:33.810 --> 00:01:35.564
+The team fixes the conversion.
+
+30
+00:01:36.550 --> 00:01:39.585
+Next, they try an independent comparison sample
+
+31
+00:01:39.585 --> 00:01:41.125
+that wasn't used to write the code.
+
+32
+00:01:41.669 --> 00:01:45.344
+If the two methods choose different peaks, look at the raw curves.
+
+33
+00:01:45.989 --> 00:01:47.864
+A shoulder, a noisy maximum,
+
+34
+00:01:48.229 --> 00:01:50.945
+or a different search window may explain the disagreement.
+
+35
+00:01:51.730 --> 00:01:53.945
+Keep any unresolved difference in view.
+
+36
+00:01:54.610 --> 00:01:57.345
+Passing the first check buys confidence in that check,
+
+37
+00:01:57.790 --> 00:01:59.945
+and the second sample tells you a little more.
+
+38
+00:02:00.643 --> 00:02:02.139
+The draft comes from the tool.
+
+39
+00:02:02.963 --> 00:02:05.159
+Dr. Wild Cat owns the code check,
+
+40
+00:02:05.564 --> 00:02:08.059
+and the authors decide what the figure can support.
+
+41
+00:02:08.623 --> 00:02:12.778
+Imagine a second reviewer finds that the search window still changes the answer.
+
+42
+00:02:13.864 --> 00:02:17.379
+The figure goes back for revision, along with that specific finding.
+
+43
+00:02:17.924 --> 00:02:20.719
+Whoever approves the final version should be able to say
+
+44
+00:02:20.764 --> 00:02:23.599
+which checks passed and which limits still matter.
+
+45
+00:02:24.382 --> 00:02:26.417
+If someone opens the project in a month,
+
+46
+00:02:26.862 --> 00:02:28.498
+what would help them repeat the work?
+
+47
+00:02:29.023 --> 00:02:30.738
+Note the tool and version if known,
+
+48
+00:02:31.183 --> 00:02:34.878
+the part it helped with, the change from hertz to kilohertz,
+
+49
+00:02:35.402 --> 00:02:37.437
+and the checks that go with the saved script.
+
+50
+00:02:37.923 --> 00:02:39.638
+Add any remaining limitation.
+
+51
+00:02:40.543 --> 00:02:43.338
+Usually a few lines and the right file version tell
+
+52
+00:02:43.338 --> 00:02:45.878
+the story more clearly than a long chat history.
+
+53
+00:02:46.666 --> 00:02:50.300
+Inside the lab, that note can help a colleague pick up the work.
+
+54
+00:02:51.446 --> 00:02:55.580
+For an outside recipient, read the current instructions for the journal,
+
+55
+00:02:55.926 --> 00:02:58.221
+funder, or institution involved.
+
+56
+00:02:58.785 --> 00:03:01.400
+A useful statement describes where AI helped,
+
+57
+00:03:01.805 --> 00:03:05.761
+what the team kept or changed, and which checks people actually did.
+
+58
+00:03:06.326 --> 00:03:07.861
+If you want to keep that record,
+
+59
+00:03:08.106 --> 00:03:11.101
+the course includes a separate, optional disclosure tool.
+
+60
+00:03:11.978 --> 00:03:13.353
+So, did the tool help?
+
+61
+00:03:14.279 --> 00:03:17.194
+Suppose doing the task manually takes thirty minutes.
+
+62
+00:03:18.379 --> 00:03:21.993
+Eight minutes with AI plus twelve minutes of checking takes twenty.
+
+63
+00:03:22.658 --> 00:03:26.913
+If the checking takes twenty-seven minutes, the total is thirty-five instead.
+
+64
+00:03:27.799 --> 00:03:29.174
+Those are example numbers.
+
+65
+00:03:30.279 --> 00:03:33.194
+In the next screen, try changing the review time.
+
+66
+00:03:33.739 --> 00:03:35.854
+It gives you a way to ask whether this kind
+
+67
+00:03:35.854 --> 00:03:38.394
+of help still makes sense in your own workflow.
+
+68
+00:03:39.060 --> 00:03:42.855
+Back at the lab meeting, Dr. Wild Cat can say how the plot was
+
+69
+00:03:42.855 --> 00:03:46.495
+made, where the numbers came from, and who checked the result.
+
+70
+00:03:47.300 --> 00:03:50.015
+You can take the same two questions to your own work.
+
+71
+00:03:50.519 --> 00:03:53.495
+The three short screens after this video help you try them.
+
+72
+00:03:54.680 --> 00:03:57.295
+Any notes you choose to write will appear in your Lab
+
+73
+00:03:57.295 --> 00:03:59.995
+AI guidance draft, ready for you to review.
