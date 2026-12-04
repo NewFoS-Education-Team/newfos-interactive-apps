@@ -230,7 +230,7 @@
     box-shadow:var(--shadow-lg);padding:1.1rem 1.25rem;
     display:flex;flex-wrap:wrap;gap:1rem;align-items:center;
   }
-  .search-wrap{flex:1 1 300px;position:relative;min-width:240px}
+  .search-wrap{flex:1 1 300px;position:relative;min-width:min(100%, 240px)}
   .search-wrap svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink-faint);pointer-events:none}
   #search{
     width:100%;padding:.68rem 1rem .68rem 2.5rem;font-size:1rem;color:var(--ink);
@@ -280,7 +280,7 @@
   /* ---------- Card grid ---------- */
   .grid{
     display:grid;gap:1.5rem;
-    grid-template-columns:repeat(auto-fill,minmax(305px,1fr));
+    grid-template-columns:repeat(auto-fill,minmax(min(100%, 305px),1fr));
     list-style:none;margin:0;padding:0;
   }
   .card{
@@ -504,7 +504,7 @@
     color:var(--ink-faint);font-weight:700;margin:0 0 1.2rem;
   }
   .avatars ul{list-style:none;margin:0;padding:0;display:grid;gap:1.6rem;
-    grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    grid-template-columns:repeat(auto-fit,minmax(min(100%, 240px),1fr))}
   .avatars li{display:flex;gap:.9rem;align-items:flex-start}
   .avatars .mascot{--mw:72px;flex:none}
   .avatars .who{font-weight:700;color:var(--ua-blue);display:block;margin-bottom:.15rem}
