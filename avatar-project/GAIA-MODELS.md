@@ -1,0 +1,8 @@
+# Gaia observation station: review draft
+Four investigations use explicitly fictional settings and synthetic signals. No field observations or measured material properties are supplied.
+## Changing forest, restless volcano, invisible flaw
+Reference vectors consist of two sinusoidal components sampled at 128 points. Current vectors introduce illustrative channel-dependent phase shifts, gains and deterministic disturbance. For selected channels concatenate samples and calculate acos(<a,b>/(||a||||b||)) in degrees. This is a real normalized inner-product angle, not a cyclic geometric phase or Berry phase. Positive uniform scaling alone does not change the angle. Different causes can yield similar changes. No inverse physical model, environmental monitoring claim, eruption prediction or defect diagnosis.
+## Listening without a source
+Two synthetic records share a sum of deterministic sinusoids, with one delayed by 0–20 samples. Normalized cross-correlation across overlapping samples and lags −24 to 24 illustrates relative delay. No mean subtraction, independent source field, Green function reconstruction, seismic velocity estimate or actual ambient interferometry.
+## Scientific review
+Review whether these abstractions are appropriate precursors to Hilbert-space geometric-phase sensing. Obtain actual model equations and, where suitable, approved research data before claiming correspondence with Project 3 methods. Check geometric terminology, environmental scenarios, uncertainty, sensor representations, and distinction between observation and inference. Browser and accessibility review pending.
