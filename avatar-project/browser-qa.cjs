@@ -8,7 +8,7 @@ const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css'
 const server=http.createServer((req,res)=>{const p=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!p.startsWith(root+path.sep)){res.writeHead(403);return res.end()}fs.readFile(p,(e,b)=>{if(e){res.writeHead(404);return res.end()}res.setHeader('Content-Type',mime[path.extname(p)]||'application/octet-stream');res.end(b)})});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/avatar-project/';let browser;const report=[],issues=[];
 try{browser=await chromium.launch({headless:true});for(const [label,viewport] of [['desktop',{width:1440,height:900}],['tablet',{width:768,height:1024}],['mobile',{width:390,height:844}]]){
-const page=await browser.newPage({viewport});page.on('pageerror',e=>issues.push(label+' JS: '+e.message));page.on('response',r=>{if(r.status()>=400)issues.push(label+' HTTP '+r.status()+': '+r.url())});
+const context=await browser.newContext({viewport});const page=await context.newPage();page.on('pageerror',e=>issues.push(label+' JS: '+e.message));page.on('response',r=>{if(r.status()>=400)issues.push(label+' HTTP '+r.status()+': '+r.url())});
 for(const [file,selector] of [['index.html',null],['phoebe.html','[data-mode]'],['advanced.html','[data-mode]'],['rafa.html','[data-project]'],['gaia.html','[data-site]']]){
 await page.goto(base+file);await page.locator('main').waitFor();const count=selector?await page.locator(selector).count():1;
 for(let i=0;i<count;i++){const name=selector?await page.locator(selector).nth(i).getAttribute(selector.slice(1,-1)): 'entrance';try{
@@ -31,7 +31,7 @@ const details=page.locator('main details').first();await details.locator('summar
 }
 report.push({viewport:label,experience:name,status:'interaction checks passed'});
 }catch(e){issues.push(label+' '+name+': '+e.message);report.push({viewport:label,experience:name,status:'failed'})}}
-}await page.close()}
+}await context.close()}
 }finally{if(browser)await browser.close();server.close();fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({report,issues},null,2));console.log(JSON.stringify({report,issues},null,2))}
 if(issues.length)process.exitCode=1;
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});
