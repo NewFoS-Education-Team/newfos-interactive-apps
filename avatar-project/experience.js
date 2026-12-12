@@ -13,5 +13,5 @@ let current='',stage=0;
 function update(mode){if(!content[mode])return;current=mode;stage=0;const c=content[mode];$('mission').textContent=c.intro;$('tryNext').textContent=c.try;$('plainScience').textContent=c.explain;$('hintText').hidden=true;$('hintText').textContent='';$('hint').textContent='Give me a hint';}
 document.addEventListener('experiencechange',e=>update(e.detail));
 $('hint').addEventListener('click',()=>{const hints=content[current].hints;$('hintText').textContent=hints[Math.min(stage,hints.length-1)];$('hintText').hidden=false;stage++;$('hint').textContent=stage<hints.length?'Another hint':'Show hint again';});
-update(document.querySelector('[data-mode][aria-pressed="true"]').dataset.mode);
+const requested=new URLSearchParams(location.search).get('mode');const target=Array.from(document.querySelectorAll('[data-mode]')).find(b=>b.dataset.mode===requested);if(target){target.click()}else update(document.querySelector('[data-mode][aria-pressed="true"]').dataset.mode);
 })();
