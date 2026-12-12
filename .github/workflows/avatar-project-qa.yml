@@ -1,0 +1,44 @@
+name: Avatar Project QA
+on:
+  push:
+    branches: [avatar-project-redesign]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax and mathematical models
+        run: |
+          for file in avatar-project/*.js; do node --check "$file" || exit 1; done
+          for file in avatar-project/*.test.cjs; do node "$file" || exit 1; done
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright @axe-core/playwright
+          npx playwright install --with-deps chromium
+      - name: Test visitor interactions and capture previews
+        run: node avatar-project/browser-qa.cjs
+      - name: Upload browser results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: avatar-browser-review
+          path: qa-output/
+          if-no-files-found: warn
+      - name: Package standalone preview
+        if: always()
+        run: |
+          mkdir -p preview/avatar-project preview/sound-worlds/assets
+          cp avatar-project/*.html avatar-project/*.css avatar-project/*.js preview/avatar-project/
+          cp sound-worlds/assets/{18501cca7714e653d9af,a8aed311ce21d4fc4a14,65f995291fa1ed5b2d01}.webp preview/sound-worlds/assets/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: avatar-project-preview
+          path: preview/
