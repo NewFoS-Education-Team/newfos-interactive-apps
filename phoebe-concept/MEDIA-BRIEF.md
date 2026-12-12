@@ -9,6 +9,8 @@ Purpose: short human research stories, integrated into the character experience,
 - Akinsanmi Ige (Wayne State): 30–45 seconds, "Show us one experiment and explain what you are measuring." Ask him to select his own current work; do not prescribe unverified responsibilities.
 - Abrar Nur E Faiaz (Wayne State): 30–45 seconds, "What happens when you model interacting phi-bits, and how does that help guide experiments?" B-roll: model/simulation with approved real data, student at work.
 
+- Ilia Kuk (UA): 45–60 seconds, "How can we use vibrations to discover a hidden mathematical pattern?" Ask him to introduce his adaptation of the period-finding step of Shor’s algorithm to phi-bits, using an accessible visual example. B-roll: approved simulation, phase relationships or computational results. Distinguish the classical acoustic implementation from a quantum computer; avoid claims of quantum speedup. Source: https://doi.org/10.1038/s44172-026-00623-6
+
 ## Capture and delivery
 Record in landscape 16:9, preferably 1080p, clean audio, uncluttered background. One question per clip, speaker introduces name and institution in their own words or use a verified lower third. Capture 10–20 seconds each of room, equipment, hands, screen and measurement B-roll with permission. Request original files plus edited MP4, poster still, WebVTT captions and plain transcript. Verify public-release permission, third-party content, data/IP and accessibility. No autoplay. Use actual media only; until then the story has an intentionally illustrated location or concept, not an empty player.
 
