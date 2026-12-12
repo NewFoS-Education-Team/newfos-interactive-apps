@@ -27,3 +27,6 @@ https://newfos.arizona.edu/education/rem/rem-application
 https://newfos.arizona.edu/news/new-frontiers-sound-showcases-breakthroughs-asa-ica-2025
 
 Caltech intentionally omitted from this curated character experience at Grant's direction. Official project roster remains linked. The site has no Box dependency.
+
+## Quote-to-interview interface
+Seven editorial cards open a native in-page dialog. All current quotations are deliberately fictional sample copy, visibly labeled on every card. They are not attributed statements or intended scripts. After recording, select an accurate verbatim excerpt from the approved transcript, replace the visible sample quote and its draft label in index.html, and populate the matching entry in voices.js with approved video, poster, captions and transcript. Remove the general draft notice only after all seven cards are verified or unpublished. The video viewer requires caption and transcript data, does not autoplay, and stops playback when closed. The development-only dialog currently presents the interview question rather than a fake recording. Do not publish sample quotes to the production Drupal site.
