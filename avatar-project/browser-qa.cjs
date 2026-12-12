@@ -27,7 +27,7 @@ if(name==='encode'){await page.locator('#bits').fill('101');await page.locator('
 if(name==='gate'||name==='cache'){const buttons=page.locator('#controls button');for(let j=0;j<await buttons.count();j++)await buttons.nth(j).click()}
 if(name==='memory')await page.locator('.chip-cells button').first().click();
 await page.locator('#reset').click();assert.equal(await page.locator('#hintText').isVisible(),false);
-const details=page.locator('main details').first();await details.locator('summary').first().click();assert.equal(await details.getAttribute('open'),'');
+const details=page.locator('main details').first();if(await details.getAttribute('open')===null)await details.locator('summary').first().click();assert.equal(await details.getAttribute('open'),'');await details.locator('summary').first().click();assert.equal(await details.getAttribute('open'),null);
 }
 report.push({viewport:label,experience:name,status:'interaction checks passed'});
 }catch(e){issues.push(label+' '+name+': '+e.message);report.push({viewport:label,experience:name,status:'failed'})}}
